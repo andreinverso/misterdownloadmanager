@@ -3525,6 +3525,11 @@ These ship in a later version, when they're ready.
 
 ### Being built
 
+- ✅ aria2 RPC: a `User-Agent` or `Referer` given as a header is the one sent when the
+  `user-agent` or `referer` option is given too, as aria2 does; MDM sent the option's, and a site
+  that wanted the header's answered 403 Forbidden
+  ([#3278](https://github.com/anefzaoui/misterdownloadmanager/issues/3278), in
+  [#2730](https://github.com/anefzaoui/misterdownloadmanager/issues/2730))
 - ✅ The texts added for 0.6 (Statistics, torrents, the link grabber, delete options) translated
   into every language, 250 to 300 per language (machine translations, marked for review); the
   release workflow now stops when any language lacks a text
