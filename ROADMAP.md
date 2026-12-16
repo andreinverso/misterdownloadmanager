@@ -3530,6 +3530,11 @@ These ship in a later version, when they're ready.
   that wanted the header's answered 403 Forbidden
   ([#3278](https://github.com/anefzaoui/misterdownloadmanager/issues/3278), in
   [#2730](https://github.com/anefzaoui/misterdownloadmanager/issues/2730))
+- ✅ YouTube: `"The page needs to be reloaded"` is recognised as an out-of-date yt-dlp failure, and
+  a Look up that fails on a system yt-dlp says so, offers **Use MDM's own copy** and looks the page
+  up again once it is in; the browser's video menu shows the same note
+  ([#2973](https://github.com/anefzaoui/misterdownloadmanager/issues/2973), in
+  [#2731](https://github.com/anefzaoui/misterdownloadmanager/issues/2731))
 - ✅ The texts added for 0.6 (Statistics, torrents, the link grabber, delete options) translated
   into every language, 250 to 300 per language (machine translations, marked for review); the
   release workflow now stops when any language lacks a text
