@@ -3552,6 +3552,10 @@ These ship in a later version, when they're ready.
   again; on macOS 26 and later their title and buttons floated over what was behind them and
   the bar didn't respond properly (in
   [#2735](https://github.com/anefzaoui/misterdownloadmanager/issues/2735))
+- ✅ Progress and Download complete windows open where you last moved one of their kind (inside
+  the screen, a step further for each one already there), with the stack of download windows on
+  or off and after a restart too; a kind never moved still opens in the stack, and turning the
+  stack on or off forgets those places (in [#2728](https://github.com/anefzaoui/misterdownloadmanager/issues/2728))
 - ✅ "Why MDM can't connect" no longer opens at start when nothing is downloading: an update
   check that fails before the internet is up stays in MDM's log, and the notice opens only when
   one of your downloads can't connect
@@ -3614,7 +3618,8 @@ These ship in a later version, when they're ready.
   [#2736](https://github.com/anefzaoui/misterdownloadmanager/issues/2736))
 - ✅ Android and computers: downloads started together (a playlist's videos, a queue's files) no
   longer start beyond the free space: each one's check counts what the others on the same drive
-  still need ([#3228](https://github.com/anefzaoui/misterdownloadmanager/issues/3228), in
+  still need, and one refused for lack of space takes nothing from the others
+  ([#3228](https://github.com/anefzaoui/misterdownloadmanager/issues/3228), in
   [#2736](https://github.com/anefzaoui/misterdownloadmanager/issues/2736))
 - ✅ Android: a download added with Later isn't listed (or counted on Home) while the Download later
   sheet asks for its queue; Back cancels the add, so it no longer shows and then vanishes
