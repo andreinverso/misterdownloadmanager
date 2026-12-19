@@ -3527,6 +3527,11 @@ These ship in a later version, when they're ready.
 
 ### Being built
 
+- ✅ Chinese and Japanese: a line no longer ends early, half empty, before a word that starts in
+  Latin letters and runs into the text ("XZ；拆分压缩包…" in Options → Archives); the word starts
+  on that line, and a file type in it such as .part1.rar is kept whole
+  ([#3485](https://github.com/anefzaoui/misterdownloadmanager/discussions/3485), in
+  [#2729](https://github.com/anefzaoui/misterdownloadmanager/issues/2729))
 - ✅ Download video: a playlist that lists only part of its videos (yt-dlp gave up on the site's
   next page without an error) says after how many it stopped and shows yt-dlp's warning, and
   **List the rest** stays offered; before, it stopped short with nothing said (in
