@@ -3527,6 +3527,11 @@ These ship in a later version, when they're ready.
 
 ### Being built
 
+- ✅ Helpers: a portable copy whose folder was moved (to another drive, for example) finds the
+  yt-dlp, ffmpeg, gallery-dl, Node.js and Mesa it brought along; before, it counted them as missing
+  and offered to download them again
+  ([#3273](https://github.com/anefzaoui/misterdownloadmanager/issues/3273), in
+  [#2731](https://github.com/anefzaoui/misterdownloadmanager/issues/2731))
 - ✅ Download video: a playlist that lists only part of its videos (yt-dlp gave up on the site's
   next page without an error) says after how many it stopped and shows yt-dlp's warning, and
   **List the rest** stays offered; before, it stopped short with nothing said (in
