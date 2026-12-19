@@ -3527,6 +3527,10 @@ These ship in a later version, when they're ready.
 
 ### Being built
 
+- ✅ Help → Check for updates: the release notes' full list starts under its title (**All 806
+  changes** in 0.6.0's), without the `<details>` and `<summary>` tags that fold it on GitHub's
+  page ([#3246](https://github.com/anefzaoui/misterdownloadmanager/issues/3246), in
+  [#2728](https://github.com/anefzaoui/misterdownloadmanager/issues/2728))
 - ✅ Download video: a playlist that lists only part of its videos (yt-dlp gave up on the site's
   next page without an error) says after how many it stopped and shows yt-dlp's warning, and
   **List the rest** stays offered; before, it stopped short with nothing said (in
