@@ -114,7 +114,7 @@ fn read_json(path: &Path) -> Option<Installed> {
 /// A helper's record at `path` (`current.json`, `staged.json`, `previous.json`), which names its
 /// program by its whole path. A tools folder moved with MDM (a portable copy taken to another
 /// drive, #3273) has the program at the same place under the record's own folder: that one, when
-/// the named one is gone.
+/// the named one is gone. Never one outside that folder.
 pub(crate) fn record(path: &Path) -> Option<Installed> {
     let text = std::fs::read(path).ok()?;
     let mut i = serde_json::from_slice::<Installed>(&text).ok()?;
@@ -122,7 +122,13 @@ pub(crate) fn record(path: &Path) -> Option<Installed> {
         let root = path.parent()?;
         let moved = (i.exe.ancestors())
             .filter(|old| old.file_name() == root.file_name())
-            .find_map(|old| Some(root.join(i.exe.strip_prefix(old).ok()?)).filter(|e| e.is_file()));
+            .find_map(|old| {
+                let rest = i.exe.strip_prefix(old).ok()?;
+                // Plain names only: a `..` would lead out of the record's folder.
+                let inside =
+                    (rest.components()).all(|c| matches!(c, std::path::Component::Normal(_)));
+                Some(root.join(rest)).filter(|e| inside && e.is_file())
+            });
         if let Some(exe) = moved {
             i.exe = exe;
         }
@@ -1524,6 +1530,24 @@ mod tests {
 
         std::fs::remove_file(d.join("ffmpeg/8.0/ffmpeg")).unwrap();
         assert_eq!(current_in(&d.join("ffmpeg")), None);
+    }
+
+    /// A record whose path holds `..` is never followed out of its folder.
+    #[test]
+    fn a_moved_record_stays_in_its_folder() {
+        let tmp = tempfile::tempdir().unwrap();
+        let root = tmp.path().join("D/tools/yt-dlp");
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(root.with_file_name("outside"), b"x").unwrap();
+        let exe = tmp.path().join("C/tools/yt-dlp/../outside");
+        let record_file = root.join("current.json");
+        let installed = Installed {
+            version: "1".into(),
+            exe: exe.clone(),
+        };
+        std::fs::write(&record_file, serde_json::to_vec(&installed).unwrap()).unwrap();
+        assert_eq!(record(&record_file).map(|i| i.exe), Some(exe));
+        assert_eq!(current_in(&root), None);
     }
 
     /// A version installed beside a helper in use waits; the moment the last run holding it ends,
