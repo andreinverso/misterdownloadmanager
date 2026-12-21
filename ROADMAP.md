@@ -3525,11 +3525,6 @@ Released on 2026-12-14: everything below is in version 0.6.0.
 
 Released on 2026-12-20: everything below is in version 0.6.1.
 
-- ✅ Chinese and Japanese: a line no longer ends early, half empty, before a word that starts in
-  Latin letters and runs into the text ("XZ；拆分压缩包…" in Options → Archives); the word starts
-  on that line, and a file type in it such as .part1.rar is kept whole
-  ([#3485](https://github.com/anefzaoui/misterdownloadmanager/discussions/3485), in
-  [#2729](https://github.com/anefzaoui/misterdownloadmanager/issues/2729))
 - ✅ Videos: **Subtitles only** in one click. Chosen in Download video, it picks a language at
   once when **Subtitles** says None (MDM's own language when the video has it, the uploader's
   before the automatic captions, else the video's own, else the first), so **Download Now** works
@@ -3768,6 +3763,11 @@ Released on 2026-12-20: everything below is in version 0.6.1.
 
 These ship in the next version.
 
+- ✅ Chinese and Japanese: a line no longer ends early, half empty, before a word that starts in
+  Latin letters and runs into the text ("XZ；拆分压缩包…" in Options → Archives); the word starts
+  on that line, and a file type in it such as .part1.rar is kept whole
+  ([#3485](https://github.com/anefzaoui/misterdownloadmanager/discussions/3485), in
+  [#2729](https://github.com/anefzaoui/misterdownloadmanager/issues/2729))
 - ✅ Release: each release tag signs the Android app on GitHub's runners and puts its APKs and
   their checksums on the GitHub release by itself (the website's APK button follows), the Google
   Play bundle kept for its upload; the maintainer's computer signs only as a fallback
