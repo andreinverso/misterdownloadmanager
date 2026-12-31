@@ -4782,19 +4782,16 @@ async fn run_resume(
     }
     shared.limiter.set(opts.speed_limit);
     let bad = |what: &str| Error::BadState(format!("{}: {what}", state_file.display()));
-    if state_file != state_path(&saved.dest) {
-        return Err(bad("does not belong to the file it names"));
-    }
     // Stopped a moment ago and still saving (#1328): it goes on from the state saved last.
     let saved = match after_settling(&Destination::File(saved.dest.clone()), &cancel).await? {
         true => ResumeState::load(&state_file).map_err(Error::BadState)?,
         false => saved,
     };
+    let saved = saved
+        .beside(&state_file)
+        .ok_or_else(|| bad("does not belong to the file it names"))?;
     // It may be asked at once where its way led, without the addresses before.
     let mut opts = opts.after_https(saved.came_over_https);
-    if state_file != state_path(&saved.dest) {
-        return Err(bad("does not belong to the file it names"));
-    }
     // #2996: its server serves the file in pieces only; it is asked so again.
     if opts.request_cap.is_none()
         && let Some(cap) = saved.request_cap.filter(|c| *c > 0)
